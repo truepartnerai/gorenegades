@@ -56,10 +56,10 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
           {brand.logo ? <img class="pn-logo" src={brand.logo} alt={brand.logoAlt} /> : <>{brand.insignia && <img class="pn-insignia" src={brand.insignia} alt="" width="40" height="40" />}<span>Marketing <b>Renegades</b></span></>}
         </a>
         <div class="pn-links">{nav.map(n => <a href={n.href}>{n.label}</a>)}</div>
-        <a class="pn-cta" href={links.crmMonthly}>Start for $99/mo</a>
+        <a class="pn-cta" href="/crm/start#checkout" data-renegade-checkout>Start for $99/mo</a>
         <details class="pn-menu">
           <summary aria-label="Open navigation menu">Menu</summary>
-          <div class="pn-panel">{nav.map(n => <a href={n.href}>{n.label}</a>)}<a class="p-btn p-btn-primary" href={links.crmMonthly}>Start for $99/mo</a></div>
+          <div class="pn-panel">{nav.map(n => <a href={n.href}>{n.label}</a>)}<a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Start for $99/mo</a></div>
         </details>
       </div>
     </nav>
@@ -73,7 +73,7 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
             <p class="next-intro">Get more from your customers, capture more opportunities and put AI to work in your business. Start with what you need. Build from there.</p>
             <div class="next-price"><strong>$99</strong><span>/month</span></div>
             <div class="next-actions">
-              <a class="p-btn p-btn-primary" href={links.crmMonthly}>Get Started — $99/month</a>
+              <a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Get Started — $99/month</a>
               <a class="p-btn p-btn-secondary" href="/crm">Explore Renegade CRM →</a>
             </div>
             <p class="next-small">No monthly contract. Additional usage charges may apply.</p>
@@ -108,7 +108,7 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
           <div class="next-steps">
             {['Pick an opportunity.','Get a system working.','Build from there.'].map((s,i) => <article><span class="next-number">0{i+1}</span><h3>{s}</h3><p>{['Choose a marketing activity that makes sense for your business.','Use practical guidance and connected tools to put it to work.','Keep what works and add another system when you’re ready.'][i]}</p></article>)}
           </div>
-          <div class="next-actions"><a class="p-btn p-btn-primary" href={links.crmMonthly}>Let's get your marketing going</a><a class="p-btn p-btn-secondary" href={links.powerHour}>Explore Power Hours</a></div>
+          <div class="next-actions"><a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Let's get your marketing going</a><a class="p-btn p-btn-secondary" href={links.powerHour}>Explore Power Hours</a></div>
         </div>
       </section>
       {posts.length > 0 && <section class="p-sec" id="ideas">
@@ -126,20 +126,46 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
       </section>
       <section class="p-sec r-faq" id="questions"><div class="p-narrow"><span class="p-eyebrow">Straight answers</span><h2 class="p-h2">Questions about Renegade CRM.</h2><Faq items={faqs} /></div></section>
       <section class="p-sec next-final" id="pricing">
-        <div class="p-wrap next-final-grid"><div><span class="p-eyebrow">Renegade CRM</span><h2 class="p-h2">Let's get your <span class="r-gold">marketing going.</span></h2><p class="p-lead">All the marketing tools you need. And the help to know how to use them.</p></div><aside class="next-offer-box"><div class="next-price"><strong>$99</strong><span>/month</span></div><a class="p-btn p-btn-primary" href={links.crmMonthly}>Get Started — $99/month</a><p class="next-small">Additional usage charges may apply.</p><a class="p-link" href="/crm">Explore Renegade CRM →</a></aside></div>
+        <div class="p-wrap next-final-grid"><div><span class="p-eyebrow">Renegade CRM</span><h2 class="p-h2">Let's get your <span class="r-gold">marketing going.</span></h2><p class="p-lead">All the marketing tools you need. And the help to know how to use them.</p></div><aside class="next-offer-box"><div class="next-price"><strong>$99</strong><span>/month</span></div><a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Get Started — $99/month</a><p class="next-small">Additional usage charges may apply.</p><a class="p-link" href="/crm">Explore Renegade CRM →</a></aside></div>
       </section>
     </main>
     <footer class="pf">
       <div class="p-wrap">
         <div class="pf-grid">
           <div><a class="pn-brand" href="/">{brand.insignia && <img class="pn-insignia" src={brand.insignia} alt="" width="40" height="40" />}<span>Marketing <b>Renegades</b></span></a><p class="pf-mission">All the marketing tools you need. And the help to know how to use them.</p></div>
-          <div><h5>Get started</h5><a href="/crm">Renegade CRM — $99/mo</a><a href={links.crmMonthly}>Get started</a><a href="/crm/compare">Compare CRM platforms</a><a href="/crm/solutions">Business solutions</a></div>
+          <div><h5>Get started</h5><a href="/crm">Renegade CRM — $99/mo</a><a href="/crm/start#checkout" data-renegade-checkout>Get started</a><a href="/crm/compare">Compare CRM platforms</a><a href="/crm/solutions">Business solutions</a></div>
           <div><h5>Learn</h5><a href="/blog">Marketing ideas</a><a href={links.powerHour}>Power Hours</a><a href="/podcast">Podcast</a><a href="/community">Free community</a><a href="/about">About</a></div>
         </div>
         <div class="pf-legal">© 2026 Marketing Renegades. Results depend on individual effort and circumstances; no specific outcome is guaranteed.</div>
       </div>
     </footer>
   </div>
+  <script is:inline>
+    // Preserve paid-ad attribution on the route to the existing tracked sales page.
+    // ViewContent and InitiateCheckout are owned by /crm/start; Purchase by CAPI.
+    (function () {
+      var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+      var incoming = new URLSearchParams(window.location.search);
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var url;
+        try { url = new URL(a.href, window.location.origin); } catch (_) { return; }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === '/next' || url.pathname === '/') return;
+        keys.forEach(function (key) {
+          var value = incoming.get(key);
+          if (value) url.searchParams.set(key, value);
+        });
+        a.href = url.toString();
+        if (a.hasAttribute('data-renegade-checkout')) {
+          a.addEventListener('click', function () {
+            if (typeof window.fbq === 'function') {
+              window.fbq('trackCustom', 'RenegadeHomepageCTA', {content_name:'Renegade CRM', source_page:'homepage_preview'});
+            }
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 <style>
