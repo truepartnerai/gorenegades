@@ -1,7 +1,7 @@
 ---
 title: "How Do I Get More Google Reviews Without Begging, Buying, or Gating?"
 description: "Make asking part of doing business, make it ridiculously easy, automate the request, and be consistent."
-pubDate: "2026-12-10T15:40:00-07:00"
+pubDate: "2026-12-10T15:15:00-07:00"
 category: "Reputation & Reviews"
 series: "Entrepreneurs Ask"
 visualKicker: "MORE GOOGLE REVIEWS"
