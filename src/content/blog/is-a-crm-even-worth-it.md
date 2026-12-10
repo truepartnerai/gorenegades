@@ -1,7 +1,7 @@
 ---
 title: "Is a CRM Even Worth It?"
 description: "A CRM is worth it when it turns into marketing you actually do. Start with one thing, make your database a marketing asset, turn customers into advertising, and build your personal brand."
-pubDate: "2026-12-10T15:30:00-07:00"
+pubDate: "2026-12-10T15:05:00-07:00"
 category: "CRM Basics"
 series: "Entrepreneurs Ask"
 visualKicker: "IS A CRM WORTH IT"
