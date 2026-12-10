@@ -1,166 +1,235 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import HeroVideo from '../components/HeroVideo.astro';
-import Footer from '../components/Footer.astro';
-import Pricing from '../components/Pricing.astro';
-import Faq from '../components/Faq.astro';
-import { links } from '../lib/links.js';
-import { brand, semester, academyPrice } from '../lib/site.js';
+import '../styles/global.css';
+import '../styles/plain.css';
 import '../styles/renegade-home.css';
+import { getCollection } from 'astro:content';
+import { isLive } from '../lib/live.js';
+import { links } from '../lib/links.js';
+import { brand } from '../lib/site.js';
+import Faq from '../components/Faq.astro';
 
-const jobs = [
-  ['More leads turning into conversations', 'Respond quickly, follow up consistently and give every good lead a better chance to become a customer.'],
-  ['More value from the people you already know', 'Stay connected to past customers, prospects and referral partners with simple, consistent communication.'],
-  ['More reviews and referrals', 'Make it easy to ask at the right moment and keep great customer experiences working for your business.'],
-  ['More appointments on the calendar', 'Give people a simple way to book time and keep the process moving without extra back-and-forth.'],
-  ['More opportunities captured', 'Turn missed calls, website inquiries and new contacts into real conversations instead of loose ends.'],
-  ['More visibility from the ideas you already have', 'Use AI and smart workflows to turn one useful idea into emails, posts and content across multiple channels.']
+const posts = (await getCollection('blog')).filter(isLive)
+  .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,3);
+const features = ['CRM & Pipelines','Email Marketing','Social Media Scheduling','Google Review Management','AI & Automation','Websites & Funnels','Appointment Booking','Lead Follow-Up'];
+const outcomes = [
+  ['01','Get more business from people you already know.','Send useful emails, reconnect with past customers and stay in touch with the people who send you business.'],
+  ['02','Stop losing leads.','Respond to inquiries, missed calls and web forms. Follow up consistently and make booking easy.'],
+  ['03','Get more Google reviews.','Make asking for honest customer reviews part of every completed job or transaction.'],
+  ['04','Put AI to work.','Use AI to help answer common questions, create marketing content and book appointments.'],
+  ['05','Get your business in front of more people.','Create and schedule content, publish a website and build landing pages for your offers.'],
+  ['06','Generate more referrals.','Organize your referral relationships and build a repeatable way to stay connected.']
 ];
-
-const faqs: [string, string][] = [
-  ['Do I need to be technical?', "No. The playbooks walk you through one system at a time in plain English. If you can send an email and fill out a form, you can run this. And if you'd rather have help, that's exactly what Academy is for."],
-  ['Who is this for?', 'Entrepreneurs and small business owners who want a more capable, consistent business using better systems, modern tools and automation. We started with mortgage and real estate professionals, and the same ideas work for service businesses, local businesses and independent operators.'],
-  ["What's the difference between the CRM and Academy?", "Renegade CRM is the software plus the playbooks, and you can build at your own pace. Academy includes the CRM and adds an 8-week live semester where you build the system with us, step by step. Graduates join the Renegade Alumni."],
-  ['Is Renegade CRM just software?', "No. The software is the toolbox. The playbooks show you where to start, what to build and how to put the tools to work in your business."],
-  ["I already have a CRM. Should I switch?", "Maybe, maybe not. Bring the question to a free Power Hour and we'll talk it through honestly. If what you have is working, keep it and use the ideas that help."],
-  ['Can I start for free?', 'Yes. Join the Renegade Community for free, come to a Power Hour and explore the ideas. When you are ready for the system, Renegade CRM is $99 a month.']
+const faqs: [string,string][] = [
+  ['What is Renegade CRM?', 'All-in-one marketing software for small business. It brings contacts, conversations, pipelines, email, social media, reviews, websites, booking, automation and AI together, with practical guidance to put the tools to work.'],
+  ['What do I get for $99/month?', 'Access to the Renegade CRM platform, practical playbooks, templates and examples, plus access to the free community and Power Hours. Additional usage charges may apply to AI, phone, email, messaging and other services.'],
+  ['Do I have to set up everything at once?', 'Absolutely not. Pick the marketing activity that makes the most sense for your business, get it working and build from there.'],
+  ['Do I need to be technical?', 'Our playbooks explain practical systems one step at a time. You can also bring questions to the free community and Power Hours.'],
+  ['Who is it for?', 'Entrepreneurs and small businesses, including service businesses, mortgage professionals, real estate agents, consultants and other independent operators.'],
+  ['Is there a contract?', 'The monthly subscription has no commitment. You can cancel before your next billing date.']
 ];
+const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing Ideas'},{href:links.powerHour,label:'Power Hour'},{href:'/podcast',label:'Podcast'},{href:'/about',label:'About'}];
 ---
-
-<BaseLayout
-  title="Marketing Renegades | No Fear Marketing."
-  description="We help entrepreneurs solve marketing and growth problems using smarter systems, tools and automation. Explore Renegade CRM, Academy and the free Community."
->
-  <div class="page r-home">
-    <Header ctaLabel="Join the Renegades" ctaHref="#pricing" />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="All-in-one marketing software for small business. The tools and the help to put them to work. Renegade CRM, $99/month." />
+  <link rel="canonical" href="https://www.gorenegades.com/" />
+  <link rel="alternate" type="application/rss+xml" title="Renegade Articles" href="/blog.xml" />
+  <link rel="alternate" type="application/rss+xml" title="No Fear Marketing Show" href="/podcast.xml" />
+  <meta property="og:title" content="Marketing Renegades | Powerful Tools for Big Ambitions." />
+  <meta property="og:description" content="All-in-one marketing software for small business. All the marketing tools you need. And the help to know how to use them." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.gorenegades.com/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Marketing Renegades | All-in-One Marketing Software for Small Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script is:inline>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','764446858889673');fbq('track','PageView');
+  </script>
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=764446858889673&ev=PageView&noscript=1" alt="" /></noscript>
+  <div class="page r-home next-home">
+    <nav class="pn" aria-label="Primary navigation">
+      <div class="p-wrap pn-in">
+        <a class="pn-brand" href="/" aria-label="Marketing Renegades home">
+          {brand.logo ? <img class="pn-logo" src={brand.logo} alt={brand.logoAlt} /> : <>{brand.insignia && <img class="pn-insignia" src={brand.insignia} alt="" width="40" height="40" />}<span>Marketing <b>Renegades</b></span></>}
+        </a>
+        <div class="pn-links">{nav.map(n => <a href={n.href}>{n.label}</a>)}</div>
+        <a class="pn-cta" href="/crm/start#checkout" data-renegade-checkout>Start for $99/mo</a>
+        <details class="pn-menu">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <div class="pn-panel">{nav.map(n => <a href={n.href}>{n.label}</a>)}<a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Start for $99/mo</a></div>
+        </details>
+      </div>
+    </nav>
     <main>
-      <section class="r-hero" aria-labelledby="hero-heading">
-        <HeroVideo />
-        <div class="p-wrap r-hero-copy">
-          <span class="p-eyebrow">No Fear Marketing.</span>
-          <h1 id="hero-heading">Marketing<br /><span>Renegades.</span></h1>
-          <p class="r-subhead">Powerful marketing tools. Practical systems.<br />Built for entrepreneurs.</p>
-          <p class="r-hero-line">We help entrepreneurs solve marketing and growth problems using smarter systems, tools and automation.</p>
-          <div class="p-btns">
-            <a class="p-btn p-btn-primary" href="/crm">Explore Renegade CRM →</a>
-            <a class="p-btn p-btn-secondary" href="#how-it-works">See how it works</a>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="p-sec r-crm" id="renegade-crm" aria-labelledby="crm-heading">
-        <div class="p-wrap">
-          {brand.homeOffers.crm.src && <img class="r-crm-banner" src={brand.homeOffers.crm.src} alt={brand.homeOffers.crm.alt} width="1128" height="191" loading="lazy" />}
-          <div class="p-split">
-            <div>
-              <span class="p-eyebrow">Renegade CRM / The tools + the playbooks</span>
-              <h2 class="p-h2" id="crm-heading">RENEGADE CRM<br /><span class="r-gold">Your Secret Weapon.</span></h2>
-              <p class="p-lead">AI-powered business operating system that handles what you need RIGHT NOW and grows as fast as you need it.</p>
-              <div class="p-body">
-                <p>All the cool stuff you need. Contacts. Follow-up. Email. Texting. Appointments. Reviews. Content. AI. All connected, so every opportunity has somewhere to go.</p>
-                <p>Lots of great tools, but solve your biggest problem first, then grow from there. One powerful system, with practical playbooks that show you what to turn on first and connected tools ready for your next move.</p>
-                <p><strong>Big performers need big systems to reach the masses.</strong></p>
-              </div>
-              <div class="p-btns"><a class="p-btn p-btn-primary" href="/crm">Explore Renegade CRM →</a></div>
+      <section class="next-hero" aria-labelledby="offer-title">
+        <div class="p-wrap next-hero-grid">
+          <div class="next-offer">
+            <span class="p-eyebrow">Renegade CRM / Powerful Tools for Big Ambitions.</span>
+            <h1 id="offer-title">All-in-One Marketing Software <span>for Small Business.</span></h1>
+            <p class="next-subhead">All the marketing tools you need. And the help to know how to use them.</p>
+            <p class="next-intro">Get more from your customers, capture more opportunities and put AI to work in your business. Start with what you need. Build from there.</p>
+            <div class="next-price"><strong>$99</strong><span>/month</span></div>
+            <div class="next-actions">
+              <a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Get Started — $99/month</a>
+              <a class="p-btn p-btn-secondary" href="/crm">Explore Renegade CRM →</a>
             </div>
-            <div class="r-command-panel">
-              <span class="p-eyebrow">Renegade CRM</span>
-              <div class="r-price">$99<span>/ month</span></div>
-              <p>The software. The playbooks. Room to grow.</p>
-              <div class="r-tool-grid"><span>Contacts + pipelines</span><span>Email + text</span><span>Lead follow-up</span><span>Calendars + booking</span><span>Reviews + referrals</span><span>Funnels + landing pages</span><span>Social scheduling</span><span>AI + automation</span></div>
-              <a class="p-link" href="/crm">See everything inside →</a><a class="p-link" href="/crm/compare" style="display:block;margin-top:10px">Compare CRM platforms →</a>
+            <p class="next-small">No monthly contract. Additional usage charges may apply.</p>
+          </div>
+          <div class="next-media">
+            <div class="next-video-frame">
+              <video controls playsinline preload="none" poster="/media/renegade-stadium-hero.jpg" aria-label="Marketing Renegades brand video">
+                <source src="/media/renegade-stadium-hero.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+            <div class="next-tools">
+              <span class="p-eyebrow">Your marketing toolbox</span>
+              <ul>{features.map(f => <li>{f}</li>)}</ul>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="p-sec r-academy" id="renegade-academy" aria-labelledby="academy-heading">
+      <section class="p-sec" id="possibilities">
         <div class="p-wrap">
-          <div class="r-section-top"><span class="p-eyebrow">Renegade Academy</span><span class="r-stamp">Find your people.</span></div>
-          <div class="p-split">
-            <div>
-              <h2 class="p-h2" id="academy-heading">Renegade Academy<br />Live, private classes <br /><span class="r-gold">Graduate with Fellow renegades.</span></h2>
-              <p class="p-lead">Live classes by semester with fellow Renegades. Graduate and become a Renegade Alumni.</p>
-              <div class="p-body">
-                <p>Join other Renegades in an eight-week live semester working together to systems and strategies.  Same weekly meetup. Real business owners bringing their questions, sharing ideas and building alongside you.</p>
-                <p>Get a clear place to start and people to move forward with. Each week we put another piece to work in your business. Come and ask questions, compare notes, celebrate progress and get help in the build lab. Mixer and Nerd Night included!</p>
-                <p><strong>Renegade CRM is included, great friendships are highly likely.</strong> Graduates keep the connection going in the private Renegade Alumni group.</p>
-              </div>
-              <div class="p-btns"><a class="p-btn p-btn-primary" href="/academy">Join the next semester →</a></div>
-            </div>
-            <div class="r-cohort-panel">
-              {brand.homeOffers.academy.src && <img class="r-academy-banner" src={brand.homeOffers.academy.src} alt={brand.homeOffers.academy.alt} width="1024" height="401" loading="lazy" />}
-              <span class="p-eyebrow">Renegade Academy</span>
-              <div class="r-price">${academyPrice.monthly}<span>/ month</span></div>
-              <p class="r-panel-description">The CRM. The semester. Your fellow Renegades.</p>
-              <div class="r-cohort-facts"><div><strong>8</strong><span>Live weekly classes</span></div><div><strong>{semester.seats}</strong><span>Seats per cohort</span></div></div>
-              <ul class="p-checks"><li>Classmates to learn with and bounce ideas off.</li><li>A weekly plan to build working systems in your business.</li><li>A build lab to work through questions together.</li><li>Alumni connection that keeps going after graduation.</li></ul>
-              <a class="p-link" href="/academy">See the semester courses and schedule.→</a>
-            </div>
-          </div>
+          <div class="next-section-head"><span class="p-eyebrow">Find your first win</span><h2 class="p-h2">What would you like to accomplish <span class="r-gold">in your business?</span></h2><p class="p-lead">Pick an opportunity that could make a difference. Put the right tools to work.</p></div>
+          <div class="next-outcomes">{outcomes.map(([num,title,desc]) => <article class="next-outcome"><span class="next-number">{num}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
+          <a class="p-link next-more" href="/crm">See everything inside Renegade CRM →</a>
         </div>
       </section>
-
-      <section class="p-sec r-community" id="renegade-community" aria-labelledby="community-heading">
-        <div class="p-wrap p-split">
-          <div>
-            <span class="p-eyebrow">Renegade Community / Free to join</span>
-            <h2 class="p-h2" id="community-heading">Free Renegade Community<br />Discussions, playbooks, and shenanigans<br /><span class="r-gold">Join Today</span></h2>
-            <p class="p-lead">Jump on our live calls, get ideas, unleash your Renegade</p>
-            <div class="p-body"><p>Bring a questions, share a wins (and losses). Feel free to grab a playbook. Meet entrepreneurs trying new things and helping each other move forward.</p><p>Weekly Power Hours, templates, guest perspectives and experiments with new tools, AI and automation. Useful ideas, real conversations and room to make friends along the way.</p></div>
-            <div class="p-btns"><a class="p-btn p-btn-primary" href="/community">Join the free community →</a><a class="p-btn p-btn-secondary" href={links.powerHour}>Next Power Hour Call</a></div>
-          </div>
-          <div class="r-command-panel r-community-panel">
-            <span class="p-eyebrow">Renegade Community</span>
-            <div class="r-price">FREE</div>
-            <p>Ideas. Playbooks. People worth knowing.</p>
-            <div class="r-tool-grid"><span>Weekly Power Hours</span><span>Playbooks + templates</span><span>AI + tool experiments</span><span>Renegade shenanigans</span></div>
-            <a class="p-link" href={links.community}>Join the Renegades. Pleased to meet you! →</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="p-sec r-transformation" aria-labelledby="transformation-heading">
+      <section class="p-sec next-guidance" id="how-it-works">
         <div class="p-wrap">
-          <span class="p-eyebrow">The next chapter is yours.</span>
-          <h2 class="p-h2" id="transformation-heading">You're already a RENEGADE.<br /><span>We just help you unlock it.</span></h2>
-          <p class="r-manifesto">You've got a song to sing,<br />you just need the masses to hear it.</p>
-          <div class="p-grid-3">
-            <article><span class="r-index">01 / The system</span><h3 class="p-h3">Renegade CRM</h3><p>You bring the voice. The CRM brings the amps, the connections and the follow-up. Put your ideas in front of more people, then keep the conversation going.</p><a class="p-link" href="/crm">Plug into the system →</a></article>
-            <article><span class="r-index">02 / The brainiac</span><h3 class="p-h3">Renegade Academy</h3><p>Join the semester. Make connections. Feed your Renegade brainiac with new ideas, live classes and a crew that builds alongside you. Mixer and Nerd Night included.</p><a class="p-link" href="/academy">Find your semester →</a></article>
-            <article><span class="r-index">03 / The Renegade within</span><h3 class="p-h3">Renegade Community</h3><p>Got an idea you want to try? Bring it. Swap stories, experiment with the crew and give that Renegade streak some room to run. The door's open.</p><a class="p-link" href={links.community}>Unleash your Renegade →</a></article>
+          <div class="next-guidance-head"><div>
+          <span class="p-eyebrow">The software + the guidance</span>
+          <h2 class="p-h2">The best CRM is the one <span class="r-gold">you actually use.</span></h2>
+          <p class="p-lead">Buying great marketing software is easy. Figuring out what to do with it is another story.</p>
+          <p class="next-body">We're building a library of practical marketing strategies, playbooks, videos and live educational events to help you get your marketing going. You don't have to learn everything before you do something useful.</p>
+          </div>{brand.insignia && <img class="next-brand-mark" src={brand.insignia} alt="Renegade hand logo" width="240" height="240" loading="lazy" decoding="async" />}</div>
+          <div class="next-steps">
+            {['Pick an opportunity.','Get a system working.','Build from there.'].map((s,i) => <article><span class="next-number">0{i+1}</span><h3>{s}</h3><p>{['Choose a marketing activity that makes sense for your business.','Use practical guidance and connected tools to put it to work.','Keep what works and add another system when you’re ready.'][i]}</p></article>)}
           </div>
+          <div class="next-actions"><a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Get Started — $99/month</a><a class="p-btn p-btn-secondary" href={links.powerHour}>Explore Power Hours</a></div>
         </div>
       </section>
-
-      <section class="p-sec r-how" id="how-it-works">
+      {posts.length > 0 && <section class="p-sec" id="ideas">
         <div class="p-wrap">
-          <div class="p-head"><span class="p-eyebrow">How it works</span><h2 class="p-h2">Start simple. Get one thing working.<br />Add the next piece. <span class="r-gold">Renegade CRM grows with you.</span></h2></div>
-          <div class="p-grid-3" style="margin-top:40px">
-            <article class="p-card"><span class="p-num">1</span><h3 class="p-h3">Pick a playbook</h3><p>Choose a Renegade playbook for the result you want. It lays out the tools, the steps and an example you can make your own.</p></article>
-            <article class="p-card"><span class="p-num">2</span><h3 class="p-h3">Get one thing working</h3><p>Follow the steps, put it to work and see what happens. Make a few adjustments until it fits the way you run your business.</p></article>
-            <article class="p-card"><span class="p-num">3</span><h3 class="p-h3">Add the next piece</h3><p>Keep what works and build on it. The connected tools are ready whenever your next idea is.</p></article>
-          </div>
+          <div class="next-section-head"><span class="p-eyebrow">Useful ideas for entrepreneurs</span><h2 class="p-h2">Entrepreneurs Ask. <span class="r-gold">Renegades Answer.</span></h2><p class="p-lead">Practical answers to the marketing questions that come up in your business.</p></div>
+          <div class="next-articles">{posts.map(post => <a class="next-article" href={'/blog/' + post.id + '/'}><span class="p-eyebrow">Marketing ideas</span><h3>{post.data.title}</h3><p>{post.data.description}</p><span class="next-read">Read the article →</span></a>)}</div>
+          <a class="p-link next-more" href="/blog">Explore all marketing ideas →</a>
+        </div>
+      </section>}
+      <section class="p-sec next-learn">
+        <div class="p-wrap next-learn-grid">
+          <div><span class="p-eyebrow">Keep learning</span><h2 class="p-h2">Good ideas for people building <span class="r-gold">great businesses.</span></h2><p class="p-lead">Join a Power Hour, listen to the show or explore our growing library of useful marketing ideas.</p></div>
+          <div class="next-resource-links"><a href={links.powerHour}>Free live Power Hours <span>→</span></a><a href="/podcast">The No Fear Marketing Show <span>→</span></a><a href="/blog">Marketing articles &amp; playbooks <span>→</span></a><a href={links.community}>Free Renegade Community <span>→</span></a></div>
         </div>
       </section>
-
-      <section class="p-sec" id="bottlenecks">
-        <div class="p-wrap">
-          <div class="p-head"><span class="p-eyebrow">Pick your first win.</span><h2 class="p-h2">What's your biggest bottleneck?</h2><p class="p-lead">Where's the biggest opportunity? More repeat business, stronger relationships, a clearer online presence or faster follow-up. Choose the area that could make the biggest difference.</p></div>
-          <div class="p-grid-3" style="margin-top:40px">{jobs.map(([title, text], i) => (<article class="p-card"><span class="p-num">{i + 1}</span><h3 class="p-h3">{title}</h3><p>{text}</p></article>))}</div>
-        </div>
+      <section class="p-sec r-faq" id="questions"><div class="p-narrow"><span class="p-eyebrow">Straight answers</span><h2 class="p-h2">Questions about Renegade CRM.</h2><Faq items={faqs} /></div></section>
+      <section class="p-sec next-final" id="pricing">
+        <div class="p-wrap next-final-grid"><div><span class="p-eyebrow">Renegade CRM</span><h2 class="p-h2">Powerful tools for <span class="r-gold">big ambitions.</span></h2><p class="p-lead">All the marketing tools you need. And the help to know how to use them.</p></div><aside class="next-offer-box"><div class="next-price"><strong>$99</strong><span>/month</span></div><a class="p-btn p-btn-primary" href="/crm/start#checkout" data-renegade-checkout>Get Started — $99/month</a><p class="next-small">Additional usage charges may apply.</p><a class="p-link" href="/crm">Explore Renegade CRM →</a></aside></div>
       </section>
-
-      <section class="p-sec" id="pricing">
-        <div class="p-wrap"><div class="p-head"><span class="p-eyebrow">Three ways to join the Renegades</span><h2 class="p-h2">Unleash your inner Renegade.</h2></div><Pricing /></div>
-      </section>
-
-      <section class="p-sec r-faq"><div class="p-narrow"><span class="p-eyebrow">Straight answers</span><h2 class="p-h2">Before you jump in.</h2><Faq items={faqs} /></div></section>
-
-      <section class="p-sec r-final"><div class="p-wrap"><span class="p-eyebrow">No Fear Marketing.</span><h2 class="p-h2">You've got a song to sing,<br /><span class="r-gold">let the world hear it.</span></h2><p class="p-lead">Explore the CRM, build with Academy, or join the free Community.<br />Choose the next step that fits your business.</p><div class="p-btns"><a class="p-btn p-btn-primary" href="#pricing">Join the Renegades →</a><a class="p-btn p-btn-secondary" href="/community">Start with the free crew</a></div></div></section>
     </main>
-    <Footer />
+    <footer class="pf">
+      <div class="p-wrap">
+        <div class="pf-grid">
+          <div><a class="pn-brand" href="/">{brand.insignia && <img class="pn-insignia" src={brand.insignia} alt="" width="40" height="40" />}<span>Marketing <b>Renegades</b></span></a><p class="pf-mission">All the marketing tools you need. And the help to know how to use them.</p></div>
+          <div><h5>Get started</h5><a href="/crm">Renegade CRM — $99/mo</a><a href="/crm/start#checkout" data-renegade-checkout>Get started</a><a href="/crm/compare">Compare CRM platforms</a><a href="/crm/solutions">Business solutions</a></div>
+          <div><h5>Learn</h5><a href="/blog">Marketing ideas</a><a href={links.powerHour}>Power Hours</a><a href="/podcast">Podcast</a><a href="/community">Free community</a><a href="/about">About</a></div>
+        </div>
+        <div class="pf-legal">© 2026 Marketing Renegades. Results depend on individual effort and circumstances; no specific outcome is guaranteed.</div>
+      </div>
+    </footer>
   </div>
-</BaseLayout>
+  <script is:inline>
+    // Preserve paid-ad attribution on the route to the existing tracked sales page.
+    // ViewContent and InitiateCheckout are owned by /crm/start; Purchase by CAPI.
+    (function () {
+      var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+      var incoming = new URLSearchParams(window.location.search);
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var url;
+        try { url = new URL(a.href, window.location.origin); } catch (_) { return; }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === '/next' || url.pathname === '/') return;
+        keys.forEach(function (key) {
+          var value = incoming.get(key);
+          if (value) url.searchParams.set(key, value);
+        });
+        a.href = url.toString();
+        if (a.hasAttribute('data-renegade-checkout')) {
+          a.addEventListener('click', function () {
+            if (typeof window.fbq === 'function') {
+              window.fbq('trackCustom', 'RenegadeHomepageCTA', {content_name:'Renegade CRM', source_page:'homepage'});
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+<style>
+  .next-home{--next-gold:#f4c20d;--next-muted:#c2c2be}
+  .next-hero{padding:clamp(42px,6vw,88px) 0;border-bottom:3px solid var(--next-gold);background:#0c0c0c}
+  .next-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,76px);align-items:center}
+  .next-offer h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(43px,5.3vw,78px);line-height:1.06;letter-spacing:-.012em;color:#fff;text-transform:uppercase;margin:18px 0 20px}
+  .next-offer h1 span{color:var(--next-gold);display:block}
+  .next-subhead{font-size:clamp(20px,2.1vw,28px);font-weight:700;line-height:1.35;color:#fff;max-width:650px}
+  .next-intro,.next-body{font-size:17px;line-height:1.65;color:var(--next-muted);margin-top:14px;max-width:690px}
+  .next-price{display:flex;align-items:baseline;gap:9px;margin:20px 0 14px;color:var(--next-gold)}
+  .next-price strong{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,6vw,84px);line-height:1}
+  .next-price span{font-size:19px;font-weight:600;color:#ddd}
+  .next-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .next-actions .p-btn{padding:15px 20px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+  .next-small{font-size:12px;line-height:1.5;color:#b8b8b4;margin-top:12px}
+  .next-video-frame{overflow:hidden;border:1px solid #353530;background:#050505;aspect-ratio:16/9}
+  .next-video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+  .next-tools{padding:22px 24px;margin-top:14px;border:1px solid #383834;background:#141414}
+  .next-tools ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;margin:15px 0 0;padding:0;gap:12px 18px}
+  .next-tools li{font-size:14px;color:#f0f0ed;line-height:1.4}
+  .next-section-head{max-width:900px;margin-bottom:35px}
+  .next-home .p-h2{font-size:clamp(34px,4.5vw,58px);margin:12px 0 18px;line-height:1.1}
+  .next-outcomes,.next-articles,.next-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+  .next-outcome,.next-article,.next-steps article{border:1px solid #383834;background:#141414;padding:26px;min-width:0}
+  .next-number{display:block;color:var(--next-gold);font-family:'Space Mono',monospace;font-size:14px;margin-bottom:12px}
+  .next-outcome h3,.next-article h3,.next-steps h3{font-size:21px;color:#fff;font-weight:700;line-height:1.35;margin:0 0 10px}
+  .next-outcome p,.next-article p,.next-steps p{font-size:15px;line-height:1.6;color:var(--next-muted);margin:0}
+  .next-more{display:inline-block;margin-top:8px;color:var(--next-gold)!important}
+  .next-guidance{background:#111!important}
+  .next-steps{margin:32px 0}
+  .next-article{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
+  .next-article:hover,.next-article:focus-visible{border-color:var(--next-gold)}
+  .next-read{margin-top:auto;padding-top:12px;color:var(--next-gold);font-size:14px;font-weight:600}
+  .next-learn{background:#111!important}
+  .next-learn-grid,.next-final-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+  .next-resource-links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #444;color:#fff;font-weight:600;text-decoration:none}
+  .next-resource-links a span{color:var(--next-gold)}
+  .next-final{border-top:3px solid var(--next-gold)!important}
+  .next-offer-box{background:#141414;border:1px solid #49473b;padding:26px}
+  .next-offer-box .next-price{margin-top:0}
+  .next-offer-box .p-btn{display:flex;justify-content:center;text-align:center}
+  .next-offer-box .p-link{display:inline-block;margin-top:16px}
+  .next-home a:focus-visible,.next-home summary:focus-visible{outline:3px solid var(--next-gold);outline-offset:4px}
+  @media(max-width:960px){.next-hero-grid,.next-learn-grid,.next-final-grid{grid-template-columns:1fr;gap:28px}.next-outcomes,.next-articles,.next-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.next-media{max-width:680px}.next-hero{padding:44px 0}.next-offer h1{font-size:clamp(43px,8vw,67px)}}
+  @media(max-width:560px){.next-hero{padding:32px 0 40px}.next-offer h1{font-size:clamp(34px,9.8vw,52px);margin:14px 0}.next-subhead{font-size:19px}.next-intro{font-size:15px}.next-price{margin:17px 0 12px}.next-actions{gap:9px}.next-actions .p-btn{width:100%}.next-tools{padding:16px}.next-tools li{font-size:13px}.next-outcomes,.next-articles,.next-steps{grid-template-columns:1fr;gap:12px}.next-outcome,.next-article,.next-steps article{padding:20px}.next-home .p-sec{padding:46px 0}.next-home .p-h2{font-size:clamp(32px,9vw,42px)}}
+
+  /* A lighter editorial break, with the authentic Renegade insignia in the guidance section. */
+  .next-home #possibilities{background:#f4f3ef;color:#181818;border-color:#ddd9cc}
+  .next-home #possibilities .p-h2{color:#181818}
+  .next-home #possibilities .r-gold,.next-home #possibilities .p-eyebrow,.next-home #possibilities .next-number{color:#765800}
+  .next-home #possibilities .p-lead,.next-home #possibilities .next-outcome p{color:#42423f}
+  .next-home #possibilities .next-outcome{background:#fff;border:1px solid #d9d6cc;border-top:3px solid #f4c20d}
+  .next-home #possibilities .next-outcome h3{color:#181818}
+  .next-home #possibilities .next-more{color:#765800!important}
+  .next-home #possibilities a:focus-visible{outline-color:#765800}
+  .next-guidance-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,220px);gap:44px;align-items:center}
+  .next-brand-mark{display:block;width:100%;max-width:220px;height:auto;object-fit:contain;justify-self:center}
+  @media(max-width:640px){.next-guidance-head{grid-template-columns:1fr;gap:22px}.next-brand-mark{max-width:112px;justify-self:start}}
+</style>
