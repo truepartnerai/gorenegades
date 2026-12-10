@@ -1,7 +1,7 @@
 ---
 title: "I Bought a CRM. Now What?"
 description: "A four-week plan: week one your database, week two your reputation, week three your visibility, week four your leads."
-pubDate: "2026-12-10T15:45:00-07:00"
+pubDate: "2026-12-10T15:20:00-07:00"
 category: "Getting Started"
 series: "Entrepreneurs Ask"
 visualKicker: "NOW WHAT"
