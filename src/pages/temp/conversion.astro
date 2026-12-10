@@ -1,0 +1,215 @@
+---
+import { brand } from '../../lib/site.js';
+const metrics = [
+  ['Appointments booked','12','Calendar'],
+  ['New opportunities','28','Pipeline'],
+  ['New Google reviews','8','Reputation'],
+  ['Emails delivered','1,842','Email marketing']
+];
+const objections = [
+  ['Easy to use.','Start with what you need. You don’t have to learn everything at once.'],
+  ['Affordable.','One connected platform. $99/month, with usage-based charges where applicable.'],
+  ['Know where to start.','Practical strategies, step-by-step playbooks and educational Power Hours.']
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Renegade CRM conversion page design preview." />
+  <title>Conversion preview | Marketing Renegades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="preview-notice">DESIGN PREVIEW · Illustrative content · Not an active sales page</div>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="wordmark"><img src={brand.insignia} alt="" width="42" height="42" /><span>Marketing <strong>Renegades</strong></span></div>
+      <span class="brandline">Powerful Tools for Big Ambitions.</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Renegade CRM · For entrepreneurs</p>
+          <h1>Get More Customers With <span>Smarter Marketing.</span></h1>
+          <p class="sub">All-in-one marketing software for small business. All the marketing tools you need. And the help to know how to use them.</p>
+          <div class="price"><strong>$99</strong><span>/month</span></div>
+          <a class="cta" href="#checkout">Get Renegade CRM Today</a>
+          <p class="fine">No monthly commitment. Additional usage charges may apply.</p>
+        </div>
+        <figure class="product-demo">
+          <div class="demo-top"><span class="demo-brand"><img src={brand.insignia} alt="" width="25" height="25" /> Renegade CRM</span><span class="sample">ILLUSTRATIVE DEMO</span></div>
+          <div class="demo-body">
+            <p class="demo-kicker">YOUR MARKETING AT A GLANCE</p>
+            <div class="metrics">
+              {metrics.map(([label,value,category]) => <div class="metric"><span>{category}</span><strong>{value}</strong><p>{label}</p></div>)}
+            </div>
+            <div class="chart">
+              <div class="chart-heading"><strong>Marketing activity</strong><span>Example trend</span></div>
+              <svg viewBox="0 0 480 126" role="img" aria-label="Illustrative upward activity trend, not actual results" width="480" height="126" preserveAspectRatio="none">
+                <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c20d" stop-opacity=".18"/><stop offset="1" stop-color="#f4c20d" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="#3a3a3a" stroke-dasharray="4 5"><path d="M0 20H480"/><path d="M0 55H480"/><path d="M0 90H480"/><path d="M0 122H480"/></g>
+                <path d="M0 108 L45 98 L90 103 L135 77 L180 84 L225 59 L270 67 L315 37 L360 44 L405 22 L450 29 L480 8 V126 H0Z" fill="url(#area)"/>
+                <path d="M0 108 L45 98 L90 103 L135 77 L180 84 L225 59 L270 67 L315 37 L360 44 L405 22 L450 29 L480 8" fill="none" stroke="#f4c20d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption>Placeholder for a real product screenshot or 30-second demonstration. Sample numbers and chart are fictional, not customer results or the actual interface.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="objections" aria-label="Why Renegade CRM">
+      <div class="wrap">
+        <p class="eyebrow dark">Why Renegade CRM?</p>
+        <div class="objection-grid">
+          {objections.map(([title,body]) => <article><span class="tick" aria-hidden="true">✓</span><div><h2>{title}</h2><p>{body}</p></div></article>)}
+        </div>
+      </div>
+    </section>
+    <section class="proof">
+      <div class="wrap proof-grid">
+        <div>
+          <p class="eyebrow dark">Proof of what’s possible</p>
+          <h2>See What's Working.</h2>
+          <p>A real-world story showing how a simple marketing system creates opportunities for a small business.</p>
+        </div>
+        <div class="proof-placeholder">
+          <span class="placeholder-label">CASE STUDY PLACEHOLDER</span>
+          <h3>One simple automation. Five minutes a week.</h3>
+          <p>Replace with a substantiated founder story or customer example, including the actual workflow, supporting evidence and appropriate context.</p>
+          <div class="proof-lines"><span></span><span></span><span></span></div>
+          <small>No testimonial or quantified result is being claimed in this preview.</small>
+        </div>
+      </div>
+    </section>
+    <section class="checkout" id="checkout">
+      <div class="wrap checkout-grid">
+        <div class="offer">
+          <p class="eyebrow">Start today</p>
+          <h2>Get Renegade CRM.</h2>
+          <p class="offer-intro">All the marketing tools you need. And the help to know how to use them.</p>
+          <div class="price"><strong>$99</strong><span>/month</span></div>
+          <ul class="included">
+            <li>CRM, pipelines and conversations</li>
+            <li>Email marketing and social scheduling</li>
+            <li>Google review management</li>
+            <li>AI assistants and automation</li>
+            <li>Websites, funnels and appointment booking</li>
+            <li>Lead follow-up, playbooks and guidance</li>
+          </ul>
+          <p class="fine">Cancel before your next billing date. AI, phone, messaging and email sending may incur additional usage charges. Optional setup is priced separately.</p>
+        </div>
+        <div class="checkout-placeholder" aria-label="Non-interactive checkout layout preview">
+          <span class="placeholder-label">SECURE CHECKOUT PLACEHOLDER</span>
+          <h3>Start your subscription.</h3>
+          <p>Existing HighLevel order form will replace this layout when the page is ready for launch.</p>
+          <div class="mock-fields" aria-hidden="true">
+            <div><span>Name</span><div></div></div>
+            <div><span>Email address</span><div></div></div>
+            <div><span>Payment details</span><div></div></div>
+          </div>
+          <div class="mock-total"><span>Monthly subscription</span><strong>$99</strong></div>
+          <div class="mock-cta">Get Renegade CRM — $99/mo.</div>
+          <small>Design only. No information collected, no payment taken. Final field count and terms will match the real checkout.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Marketing Renegades</span>
+      <span class="legal">Privacy policy · Terms of service · Billing &amp; cancellation <small>(verified links to be added)</small></span>
+      <p>Results depend on individual effort and circumstances. No specific business outcome is guaranteed.</p>
+    </div>
+  </footer>
+</body>
+</html>
+<style is:global>
+  *{box-sizing:border-box}
+  :root{--gold:#f4c20d;--ink:#151515;--paper:#f5f4f0;--muted:#c8c8c8}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#101010;color:#fff;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{width:min(1180px,calc(100% - 64px));margin:auto}
+  .preview-notice{padding:8px 16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.09em;background:#e8e4d6;color:#554b35}
+  .top{background:#101010;border-bottom:1px solid #333}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+  .wordmark,.demo-brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .wordmark img,.demo-brand img{object-fit:contain}
+  .wordmark{font-size:19px;letter-spacing:-.04em}
+  .wordmark strong,.brandline{color:var(--gold)}
+  .brandline{font-size:13px;font-weight:650}
+  .hero{padding:70px 0 76px;background:radial-gradient(ellipse at 84% 20%,#23211a 0%,#101010 60%)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}
+  .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin:0 0 16px}
+  h1,h2,h3,p,figure{margin:0}
+  h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.09;letter-spacing:-.015em;text-transform:uppercase}
+  h1{font-size:clamp(43px,5.4vw,75px);max-width:650px;margin-bottom:22px}
+  h1 span{color:var(--gold)}
+  .sub{font-size:clamp(18px,1.65vw,22px);line-height:1.5;color:#e2e2e2;max-width:520px}
+  .price{display:flex;align-items:baseline;gap:7px;margin:24px 0 20px}
+  .price strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:76px;color:var(--gold);line-height:1}
+  .price span{font-size:19px;color:#e4e4e4;font-weight:600}
+  .cta,.mock-cta{background:var(--gold);color:#151515;padding:17px 25px;font-size:17px;font-weight:800;text-decoration:none;border-radius:5px;text-align:center}
+  .cta{display:inline-block;min-width:280px}
+  .cta:hover{background:#ffda42}
+  .cta:focus-visible{outline:3px solid white;outline-offset:4px}
+  .fine{font-size:12px;color:#bcbcbc;line-height:1.6;margin-top:13px;max-width:510px}
+  .product-demo{background:#191919;border:1px solid #4b4a40;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px #0005}
+  .demo-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid #363636}
+  .demo-brand{font-size:14px}
+  .sample,.placeholder-label{font-size:9px;letter-spacing:.09em;font-weight:800;color:#bdb9a8}
+  .demo-body{padding:18px}
+  .demo-kicker{font-size:10px;letter-spacing:.1em;font-weight:800;color:#aaa;margin-bottom:12px}
+  .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .metric{padding:15px;background:#232323;border:1px solid #353535;border-radius:6px}
+  .metric>span{display:block;color:#d9b343;font-size:10px;font-weight:600}
+  .metric strong{display:block;font-size:clamp(26px,3vw,38px);line-height:1.2;margin:7px 0 3px;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+  .metric p{font-size:12px;color:#ccc}
+  .chart{background:#202020;border:1px solid #353535;border-radius:6px;padding:14px;margin-top:12px}
+  .chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:14px}
+  .chart-heading span{font-size:10px;color:#aaa}
+  .chart svg{display:block;width:100%;height:auto;max-height:126px}
+  figcaption{font-size:11px;line-height:1.55;color:#bfbfbf;padding:0 18px 16px}
+  .objections{background:var(--paper);color:var(--ink);padding:39px 0 44px;border-top:4px solid var(--gold)}
+  .eyebrow.dark{color:#785900}
+  .objection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .objection-grid article{display:flex;gap:12px;align-items:flex-start}
+  .tick{color:#745500;font-size:21px;font-weight:800;line-height:1.3}
+  .objection-grid h2{font-family:Inter,Arial,sans-serif;text-transform:none;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-bottom:7px}
+  .objection-grid p{font-size:15px;color:#424242}
+  .proof{background:#fff;color:var(--ink);padding:64px 0;border-top:1px solid #ddd}
+  .proof-grid,.checkout-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:64px;align-items:center}
+  .proof h2,.checkout h2{font-size:clamp(35px,4vw,53px);margin-bottom:16px}
+  .proof-grid>div:first-child>p:last-child{max-width:410px;color:#454545;font-size:18px}
+  .proof-placeholder{padding:28px;border:1px dashed #b9b5a9;background:var(--paper);border-radius:7px}
+  .proof-placeholder .placeholder-label,.checkout-placeholder .placeholder-label{color:#765900}
+  .proof-placeholder h3,.checkout-placeholder h3{font-size:21px;font-weight:800;line-height:1.35;margin:10px 0}
+  .proof-placeholder p,.checkout-placeholder p{color:#555;font-size:14px;line-height:1.6}
+  .proof-lines{display:grid;gap:8px;margin:20px 0}
+  .proof-lines span{height:7px;background:#ddd9cc;border-radius:4px}
+  .proof-lines span:nth-child(2){width:90%}.proof-lines span:nth-child(3){width:64%}
+  .proof-placeholder small,.checkout-placeholder small{font-size:11px;line-height:1.5;color:#666;display:block}
+  .checkout{padding:65px 0;background:#141414;border-top:3px solid var(--gold);scroll-margin-top:16px}
+  .offer-intro{font-size:19px;color:#e1e1e1}
+  .included{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .included li{font-size:15px;color:#e5e5e5;padding-left:22px;position:relative}
+  .included li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:800}
+  .checkout-placeholder{padding:30px;background:#fff;color:#171717;border-radius:8px}
+  .mock-fields{display:grid;gap:12px;margin:24px 0}
+  .mock-fields span{font-size:12px;font-weight:600;color:#666}
+  .mock-fields div div{margin-top:5px;height:40px;border:1px solid #d7d7d7;border-radius:4px;background:#f7f7f7}
+  .mock-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd;padding:15px 0;font-size:14px}
+  .mock-cta{font-size:15px;margin-bottom:12px;opacity:.8;cursor:default}
+  footer{background:#0b0b0b;padding:27px 0;color:#aaa;font-size:12px}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+  .footer-inner p{flex-basis:100%;font-size:11px;color:#aaa}.legal small{color:#aaa}
+  @media(max-width:900px){.hero-grid,.proof-grid,.checkout-grid{grid-template-columns:1fr;gap:32px}.hero{padding:46px 0}.product-demo{max-width:640px}.objection-grid{gap:18px}.proof,.checkout{padding:48px 0}}
+  @media(max-width:600px){.wrap{width:calc(100% - 36px)}.top-inner{min-height:65px;gap:8px}.wordmark{font-size:16px}.wordmark img{width:34px;height:34px}.brandline{display:none}.hero{padding:32px 0 40px}.hero-grid{gap:26px}h1{font-size:clamp(39px,10.3vw,56px);margin-bottom:15px}.sub{font-size:18px}.price{margin:18px 0 14px}.price strong{font-size:64px}.cta{display:block;min-width:0;width:100%}.metric{padding:12px}.metric strong{font-size:29px}.metric p{font-size:11px}.demo-top,.demo-body{padding:13px}.objection-grid{grid-template-columns:1fr;gap:20px}.objections{padding:29px 0 34px}.proof,.checkout{padding:40px 0}.proof-placeholder,.checkout-placeholder{padding:22px}.footer-inner{display:grid}.preview-notice{font-size:9px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
