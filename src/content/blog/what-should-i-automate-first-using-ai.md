@@ -1,7 +1,7 @@
 ---
 title: "In My Business, What Should I Automate First Using AI?"
 description: "Start with how you make money. Reply fast, book appointments automatically, and turn what you know into marketing content."
-pubDate: "2026-12-10T15:35:00-07:00"
+pubDate: "2026-12-10T15:10:00-07:00"
 category: "AI & Marketing"
 series: "Entrepreneurs Ask"
 visualKicker: "AUTOMATE FIRST"
