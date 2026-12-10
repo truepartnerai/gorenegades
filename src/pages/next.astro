@@ -101,10 +101,12 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
       </section>
       <section class="p-sec next-guidance" id="how-it-works">
         <div class="p-wrap">
+          <div class="next-guidance-head"><div>
           <span class="p-eyebrow">The software + the guidance</span>
           <h2 class="p-h2">The best CRM is the one <span class="r-gold">you actually use.</span></h2>
           <p class="p-lead">Buying great marketing software is easy. Figuring out what to do with it is another story.</p>
           <p class="next-body">We're building a library of practical marketing strategies, playbooks, videos and live educational events to help you get your marketing going. You don't have to learn everything before you do something useful.</p>
+          </div>{brand.insignia && <img class="next-brand-mark" src={brand.insignia} alt="Renegade hand logo" width="240" height="240" loading="lazy" decoding="async" />}</div>
           <div class="next-steps">
             {['Pick an opportunity.','Get a system working.','Build from there.'].map((s,i) => <article><span class="next-number">0{i+1}</span><h3>{s}</h3><p>{['Choose a marketing activity that makes sense for your business.','Use practical guidance and connected tools to put it to work.','Keep what works and add another system when you’re ready.'][i]}</p></article>)}
           </div>
@@ -212,4 +214,17 @@ const nav = [{href:'/crm',label:'Renegade CRM'},{href:'/blog',label:'Marketing I
   .next-home a:focus-visible,.next-home summary:focus-visible{outline:3px solid var(--next-gold);outline-offset:4px}
   @media(max-width:960px){.next-hero-grid,.next-learn-grid,.next-final-grid{grid-template-columns:1fr;gap:28px}.next-outcomes,.next-articles,.next-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.next-media{max-width:680px}.next-hero{padding:44px 0}.next-offer h1{font-size:clamp(43px,8vw,67px)}}
   @media(max-width:560px){.next-hero{padding:32px 0 40px}.next-offer h1{font-size:clamp(34px,9.8vw,52px);margin:14px 0}.next-subhead{font-size:19px}.next-intro{font-size:15px}.next-price{margin:17px 0 12px}.next-actions{gap:9px}.next-actions .p-btn{width:100%}.next-tools{padding:16px}.next-tools li{font-size:13px}.next-outcomes,.next-articles,.next-steps{grid-template-columns:1fr;gap:12px}.next-outcome,.next-article,.next-steps article{padding:20px}.next-home .p-sec{padding:46px 0}.next-home .p-h2{font-size:clamp(32px,9vw,42px)}}
+
+  /* A lighter editorial break, with the authentic Renegade insignia in the guidance section. */
+  .next-home #possibilities{background:#f4f3ef;color:#181818;border-color:#ddd9cc}
+  .next-home #possibilities .p-h2{color:#181818}
+  .next-home #possibilities .r-gold,.next-home #possibilities .p-eyebrow,.next-home #possibilities .next-number{color:#765800}
+  .next-home #possibilities .p-lead,.next-home #possibilities .next-outcome p{color:#42423f}
+  .next-home #possibilities .next-outcome{background:#fff;border:1px solid #d9d6cc;border-top:3px solid #f4c20d}
+  .next-home #possibilities .next-outcome h3{color:#181818}
+  .next-home #possibilities .next-more{color:#765800!important}
+  .next-home #possibilities a:focus-visible{outline-color:#765800}
+  .next-guidance-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,220px);gap:44px;align-items:center}
+  .next-brand-mark{display:block;width:100%;max-width:220px;height:auto;object-fit:contain;justify-self:center}
+  @media(max-width:640px){.next-guidance-head{grid-template-columns:1fr;gap:22px}.next-brand-mark{max-width:112px;justify-self:start}}
 </style>
