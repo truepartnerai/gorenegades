@@ -4,7 +4,7 @@ export const prerender = true;
 
 const SITE = 'https://gorenegades.com';
 const FEED = `${SITE}/podcast.xml`;
-const SHOW_ART = 'https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/black-yellow-white-animation-modern-podcast-cover-10-1-scaled.png';
+const SHOW_ART = 'https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-black-yellow-white-animation-modern-podcast-cover-10-1-scaled.png';
 const SHOW_GUID = '818552be-8ada-5171-8b06-dd622037e536';
 const OWNER_EMAIL = 'darin@truepartnersuccess.com';
 
