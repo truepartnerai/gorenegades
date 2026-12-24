@@ -4,8 +4,8 @@ description: "A personal look at how fear of failure, judgment, commitment, and 
 pubDate: "2025-07-17T18:25:38Z"
 episode: 11
 duration: "16:42"
-image: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/no-fear-marketing-show-1.png"
-audioUrl: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/01-Fear-Holding-You-Back.m4a"
+image: "https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-no-fear-marketing-show-1.png"
+audioUrl: "https://res.cloudinary.com/dhmzbmbgv/video/upload/renegade-library/podcast-01-fear-holding-you-back.m4a"
 audioBytes: 14294266
 audioType: "audio/mpeg"
 guid: "https://marketingrenegadespodcast.com/?post_type=podcast&p=168"
