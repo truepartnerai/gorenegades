@@ -4,7 +4,7 @@ import { isLive } from '../lib/live.js';
 export const prerender = true;
 
 const SITE = 'https://gorenegades.com';
-const SHOW_ART = 'https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/black-yellow-white-animation-modern-podcast-cover-10-1-scaled.png';
+const SHOW_ART = 'https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-black-yellow-white-animation-modern-podcast-cover-10-1-scaled.png';
 
 const absoluteUrl = (value) => {
   if (!value) return null;
