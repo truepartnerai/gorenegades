@@ -4,8 +4,8 @@ description: "Five common marketing traps, including weak audience understanding
 pubDate: "2025-07-17T18:11:44Z"
 episode: 9
 duration: "4:23"
-image: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/no-fear-marketing-show-1.png"
-audioUrl: "https://marketingrenegadespodcast.com/wp-content/uploads/2024/05/Podcast-Marketing-traps-to-avoid.mp3"
+image: "https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-no-fear-marketing-show-1.png"
+audioUrl: "https://res.cloudinary.com/dhmzbmbgv/video/upload/renegade-library/podcast-podcast-marketing-traps-to-avoid.mp3"
 audioBytes: 4205137
 audioType: "audio/mpeg"
 guid: "https://marketingrenegadespodcast.com/?post_type=podcast&p=165"
