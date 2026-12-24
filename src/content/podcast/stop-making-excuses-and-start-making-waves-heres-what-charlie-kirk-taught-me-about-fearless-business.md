@@ -3,8 +3,8 @@ title: "Stop making excuses and start making waves – here’s what Charlie Kir
 description: "A reflection on fear, excuses, and what it means to keep moving when events force you to examine your own willingness to make waves."
 pubDate: "2025-09-17T01:45:15Z"
 duration: "12:57"
-image: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/09/no-fear-marketing-show-1-1.png"
-audioUrl: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/09/Charlie-Kirk-Tribute.mp3"
+image: "https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-no-fear-marketing-show-1-1.png"
+audioUrl: "https://res.cloudinary.com/dhmzbmbgv/video/upload/renegade-library/podcast-charlie-kirk-tribute.mp3"
 audioBytes: 12432663
 audioType: "audio/mpeg"
 guid: "https://marketingrenegadespodcast.com/?post_type=podcast&p=216"
