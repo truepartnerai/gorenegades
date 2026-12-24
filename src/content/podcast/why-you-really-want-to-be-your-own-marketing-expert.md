@@ -4,8 +4,8 @@ description: "Why business owners benefit from understanding their own audience 
 pubDate: "2025-07-17T18:17:49Z"
 episode: 10
 duration: "3:09"
-image: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/no-fear-marketing-show-1.png"
-audioUrl: "https://marketingrenegadespodcast.com/wp-content/uploads/2025/07/Podcast-Why-be-your-own-marketer.mp3"
+image: "https://res.cloudinary.com/dhmzbmbgv/image/upload/renegade-library/podcast-no-fear-marketing-show-1.png"
+audioUrl: "https://res.cloudinary.com/dhmzbmbgv/video/upload/renegade-library/podcast-podcast-why-be-your-own-marketer.mp3"
 audioBytes: 3022312
 audioType: "audio/mpeg"
 guid: "https://marketingrenegadespodcast.com/?post_type=podcast&p=166"
